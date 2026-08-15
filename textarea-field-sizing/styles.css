@@ -1,0 +1,6 @@
+textarea {
+  width: 10rem;
+  field-sizing: content;
+  min-height: 3lh;
+  resize: horizontal;
+}
