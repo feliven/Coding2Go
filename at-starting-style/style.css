@@ -1,0 +1,77 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Buttons */
+button {
+  width: 15rem;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c5eff 0%, #6a4cff 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 300ms ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #8e6fff 0%, #7b5dff 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 94, 255, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Dialog styling */
+dialog {
+  /* Change border from none to a subtle translucent white */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #2a2a3e;
+  color: #e0e0e0;
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Dialog heading */
+dialog h2 {
+  color: #7c5eff;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Dialog text */
+dialog p {
+  color: #a0a0b0;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+dialog button {
+  width: 100%;
+}
