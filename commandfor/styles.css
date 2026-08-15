@@ -69,6 +69,11 @@ body {
   align-items: center;
   gap: 0.75rem;
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
 }
 
 .avatar {
@@ -91,7 +96,101 @@ body {
 
 .dropdown-icon {
   color: #7b7c85;
-  font-size: 0.8rem;
+  transition: transform 0.15s ease;
+}
+
+/* Flip the chevron to point up while the menu is open */
+.user-profile:has(+ .account-menu:popover-open) .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+/* Account dropdown menu (Popover API) */
+.account-menu {
+  position: fixed;
+  inset: auto;
+  /* .navbar has 1.5rem vertical / 2.5rem horizontal padding and the avatar
+     is 32px tall, so the row is ~5rem tall — 2.5rem keeps the right edge
+     flush with the button, matching the navbar's own right padding */
+  top: 5.5rem;
+  right: 2.5rem;
+  margin: 0;
+  border: none;
+  padding: 0;
+  width: 320px;
+  max-width: calc(100vw - 5rem);
+  background-color: var(--modal-bg);
+  color: var(--text-color);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.account-menu:popover-open {
+  animation: menuFadeIn 0.15s ease;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.account-menu-header {
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+.account-menu-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--text-color);
+}
+
+.account-menu-email {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.account-menu-links {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.account-menu-links a {
+  padding: 0.75rem 1.5rem;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.15s;
+}
+
+.account-menu-links a:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.account-menu-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.5rem 0;
+}
+
+.sign-out {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: #ff6b6b;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.15s;
+}
+
+.sign-out:hover {
+  background-color: rgba(255, 107, 107, 0.08);
 }
 
 /* Main content styling */
@@ -113,7 +212,7 @@ h1 {
 }
 
 p {
-  color: #92939e;
+  color: var(--text-muted);
   font-size: 1.1rem;
   line-height: 1.6;
   margin-bottom: 2.5rem;
@@ -211,7 +310,7 @@ dialog[open]::backdrop {
 .modal-header h3 {
   font-size: 1.6rem;
   font-weight: 700;
-  margin: 0 0 1.2rem;
+  margin: 0;
   letter-spacing: -0.01em;
 }
 

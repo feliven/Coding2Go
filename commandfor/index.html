@@ -18,10 +18,38 @@
           <a href="#">About</a>
         </nav>
       </div>
-      <div class="user-profile">
-        <div class="avatar">JS</div>
+      <button class="user-profile" commandfor="account-menu" command="toggle-popover" type="button">
+        <span class="avatar">JS</span>
         <span class="username">john.smith</span>
-        <span class="dropdown-icon">⌄</span>
+        <svg
+          class="dropdown-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <div id="account-menu" popover class="account-menu">
+        <div class="account-menu-header">
+          <p class="account-menu-name">John Smith</p>
+          <p class="account-menu-email">john.smith@email.com</p>
+        </div>
+        <nav class="account-menu-links">
+          <a href="#">Profile</a>
+          <a href="#">Settings</a>
+          <a href="#">Billing</a>
+          <a href="#">Help</a>
+        </nav>
+        <div class="account-menu-footer">
+          <a href="#" class="sign-out">Sign out</a>
+        </div>
       </div>
     </header>
 
