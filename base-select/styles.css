@@ -13,4 +13,32 @@ select {
   margin-left: 45vw;
   margin-top: 45vh;
   appearance: base-select;
+  background-color: red;
+}
+
+::picker(select) {
+  appearance: base-select;
+  color: blue;
+  border-radius: 5px;
+}
+
+select::picker-icon {
+  content: "👇";
+  transition: content 50ms ease allow-discrete;
+}
+
+select:open::picker-icon {
+  content: "☝️";
+}
+
+select option:checked {
+  background-color: aqua;
+}
+
+select option::checkmark {
+  content: "👉";
+}
+
+select selectedcontent {
+  color: lawngreen;
 }
