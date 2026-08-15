@@ -1,0 +1,16 @@
+:root {
+  --primary-color: #32323a;
+  --line-color: #70708b;
+}
+
+body {
+  background: #1f1f23;
+  color: white;
+  font-family: Poppins, Tahoma, sans-serif;
+}
+
+select {
+  margin-left: 45vw;
+  margin-top: 45vh;
+  appearance: base-select;
+}
