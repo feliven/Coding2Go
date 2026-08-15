@@ -1,0 +1,349 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --modal-bg: #1a1b23;
+  --text-color: #ffffff;
+  --text-muted: #92939e;
+  --input-bg: #13141b;
+  --input-border: #3a3b44;
+  --input-focus-border: #7b61ff;
+  --input-focus-halo: rgba(123, 97, 255, 0.2);
+  --primary-accent: #7b61ff;
+  --btn-glow: rgba(123, 97, 255, 0.4);
+}
+
+body {
+  background-color: #0b0c10;
+  /* Subtle radial gradient to match the central lighting */
+  background-image: radial-gradient(circle at center, #151620 0%, #08080b 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar styling to fill in the collapsed <header> */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2.5rem;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #7b7c85;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.avatar {
+  background-color: #7b61ff;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.username {
+  font-size: 0.9rem;
+  color: #d1d2d8;
+}
+
+.dropdown-icon {
+  color: #7b7c85;
+  font-size: 0.8rem;
+}
+
+/* Main content styling */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: #92939e;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 380px; /* Forces the text to wrap like in the image */
+}
+
+.cta {
+  background-color: #6c5ce7;
+  color: white;
+  border: none;
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(108, 92, 231, 0.4);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.1s;
+}
+
+.cta:hover {
+  background-color: #5b4dd6;
+  box-shadow: 0 6px 28px rgba(108, 92, 231, 0.6);
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: translateY(1px);
+}
+
+dialog[open] {
+  display: block; /* the UA stylesheet's dialog:not([open]) { display:none } needs an explicit override here */
+  border: none;
+  background: transparent;
+  color: var(
+    --text-color
+  ); /* dialog's UA default is color: CanvasText (black) — without this, headings inherit black instead of white */
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+dialog[open]::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Full page overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* background-color removed — ::backdrop handles dimming now */
+}
+
+/* Modal card */
+.modal-card {
+  background-color: var(--modal-bg);
+  border-radius: 16px;
+  width: 520px;
+  max-width: 90%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  animation: modalFadeIn 0.3s ease;
+  padding: 0; /* moved to sections below */
+}
+
+.modal-header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-body {
+  padding: 2rem 2.5rem 0;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header and Text */
+.modal-header h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.modal-body p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  border: 2px solid var(--input-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.input-group textarea {
+  resize: vertical;
+  height: 140px;
+}
+
+/* Focused input with the specific purple halo */
+/* Applied via class 'active' to replicate the state in the screenshot */
+.input-group.active input:focus,
+.input-group.active textarea:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 5px var(--input-focus-halo);
+}
+
+/* Caret/Insertion point for exact reproduction within the focused input */
+.input-group.active .caret-cursor {
+  position: absolute;
+  left: 1.2rem;
+  top: 0.9rem;
+  color: var(--text-color);
+  font-size: 1rem;
+  pointer-events: none;
+  animation: caretBlink 1s infinite step-end;
+}
+
+@keyframes caretBlink {
+  from,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Message textarea placeholder styling */
+.input-group textarea::placeholder {
+  color: #666669; /* Darker placeholder in textarea */
+}
+
+/* Email input placeholder styling for this exact view */
+.input-group input::placeholder {
+  color: #88888b; /* Lighter placeholder as per focused state */
+}
+
+/* Footer and Buttons */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  padding: 1.5rem 2.5rem 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 0; /* was previously providing the gap, now the padding does */
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.1s;
+}
+
+/* Cancel button */
+.btn-cancel {
+  background-color: #2a2a2e;
+  color: var(--text-color);
+}
+
+.btn-cancel:hover {
+  background-color: #3a3a40;
+}
+
+/* Send Message button with the specific glow */
+.btn-send {
+  background-color: var(--primary-accent);
+  color: var(--text-color);
+  box-shadow: 0 4px 18px var(--btn-glow);
+}
+
+.btn-send:hover {
+  background-color: #6a53e6;
+  box-shadow: 0 6px 24px rgba(123, 97, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+.btn-send:active {
+  transform: translateY(1px);
+}
