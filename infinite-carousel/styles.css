@@ -1,0 +1,52 @@
+:root {
+  --primary-text: black;
+  --secondary-text: white;
+  --primary-bg: aquamarine;
+  --secondary-bg: #d47fff;
+  --tertiary-bg: #ffd47f;
+}
+
+body {
+  background-color: var(--tertiary-bg);
+}
+
+.carousel {
+  margin: 0;
+  padding: 1rem 0;
+  border: medium solid var(--secondary-bg);
+  display: flex;
+  width: 90vw;
+  overflow-x: hidden;
+}
+
+.carousel-wrapper {
+  display: flex;
+  gap: 1rem;
+  animation-name: spin;
+  animation-timing-function: linear;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  padding-right: 1rem;
+}
+
+.card {
+  flex: 0 0 12rem;
+  width: 12rem;
+  height: 15rem;
+  border-radius: 1rem;
+  background-color: var(--primary-bg);
+  text-align: center;
+  align-content: center;
+  color: var(--primary-text);
+  font-size: xx-large;
+  font-weight: bold;
+}
+
+@keyframes spin {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: -100%;
+  }
+}

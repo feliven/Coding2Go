@@ -39,3 +39,9 @@ These demos are static and do not require a build step or dependency installatio
 - Folder: [textarea-field-sizing](./textarea-field-sizing)
 - Purpose: Experiment with `field-sizing: content` to make a `<textarea>` grow naturally with its content.
 - Tutorial: [YouTube video](https://www.youtube.com/watch?v=s48ueIHpG7A)
+
+### 6. infinite-carousel
+
+- Folder: [infinite-carousel](./infinite-carousel)
+- Purpose: A continuously scrolling carousel that loops seamlessly using CSS animations.
+- Tutorial: [YouTube video](https://www.youtube.com/watch?v=KD1Yo8a_Qis)
